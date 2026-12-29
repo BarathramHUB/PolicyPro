@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071b17">
+    <title>PolicyPro | Insurance Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div>
+                <h2>Policy<span>Pro</span></h2>
+                <small>INSURANCE INTELLIGENCE</small>
+            </div>
+        </div>
+
+        <div class="workspace">
+            <span class="workspace-dot"></span>
+            Enterprise Workspace
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav class="nav-menu">
+            <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                <i class="fa-solid fa-chart-pie"></i> Dashboard
+            </a>
+            <a href="#policies" class="nav-link" data-page="policies">
+                <i class="fa-solid fa-file-shield"></i> All Policies
+                <span class="nav-count" id="navPolicyCount">0</span>
+            </a>
+            <a href="#create" class="nav-link" data-page="create">
+                <i class="fa-solid fa-circle-plus"></i> Create Policy
+            </a>
+            <a href="#renewals" class="nav-link" data-page="renewals">
+                <i class="fa-solid fa-arrows-rotate"></i> Renewals
+            </a>
+            <a href="#endorsements" class="nav-link" data-page="endorsements">
+                <i class="fa-solid fa-file-signature"></i> Endorsements
+            </a>
+            <a href="#premiums" class="nav-link" data-page="premiums">
+                <i class="fa-solid fa-wallet"></i> Premiums
+            </a>
+        </nav>
+
+        <p class="nav-label">ANALYTICS</p>
+
+        <nav class="nav-menu">
+            <a href="#reports" class="nav-link" data-page="reports">
+                <i class="fa-solid fa-chart-line"></i> Reports
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="support-card">
+                <div class="support-icon"><i class="fa-solid fa-headset"></i></div>
+                <h4>Need assistance?</h4>
+                <p>Our support team is ready to help.</p>
+                <button id="supportBtn">Contact Support <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">BV</div>
+                <div class="profile-info">
+                    <strong>Administrator</strong>
+                    <small>admin@policypro.com</small>
+                </div>
+                <button class="icon-btn" id="profileBtn" title="Profile">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="top-left">
+                <button class="icon-btn menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="breadcrumb">
+                    <span>Workspace</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                    <strong id="breadcrumbTitle">Dashboard</strong>
+                </div>
+            </div>
+
+            <div class="top-actions">
+                <div class="system-status">
+                    <span></span> All systems operational
+                </div>
+
+                <button class="icon-btn" id="themeToggle" title="Toggle theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <button class="icon-btn notification-btn" id="notificationBtn" title="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span></span>
+                </button>
+
+                <div class="top-avatar">BV</div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page active-page" id="dashboard">
+
+            <div class="welcome-section">
+                <div>
+                    <div class="eyebrow"><span></span> INSURANCE CONTROL CENTER</div>
+                    <h1>Good evening, <span>Administrator.</span></h1>
+                    <p>Here's what's happening across your insurance portfolio today.</p>
+                </div>
+                <div class="welcome-actions">
+                    <button class="btn btn-outline" id="exportBtn">
+                        <i class="fa-solid fa-download"></i> Export
+                    </button>
+                    <button class="btn btn-primary" data-go="create">
+                        <i class="fa-solid fa-plus"></i> New Policy
+                    </button>
+                </div>
+            </div>
+
+            <!-- STATS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Policies</span>
+                        <div class="stat-icon green"><i class="fa-solid fa-file-shield"></i></div>
+                    </div>
+                    <h2 id="totalPolicies">0</h2>
+                    <div class="stat-footer">
+                        <span class="positive"><i class="fa-solid fa-arrow-up"></i> Portfolio</span>
+                        <span>All records</span>
+                    </div>
+                    <div class="stat-decoration"></div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Active Policies</span>
+                        <div class="stat-icon blue"><i class="fa-solid fa-shield-check"></i></div>
+                    </div>
+                    <h2 id="activePolicies">0</h2>
+                    <div class="stat-footer">
+                        <span class="positive"><i class="fa-solid fa-circle-check"></i> Active</span>
+                        <span>Currently covered</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Pending Policies</span>
+                        <div class="stat-icon orange"><i class="fa-solid fa-clock"></i></div>
+                    </div>
+                    <h2 id="pendingPolicies">0</h2>
+                    <div class="stat-footer">
+                        <span class="warning"><i class="fa-solid fa-hourglass-half"></i> Processing</span>
+                        <span>Awaiting approval</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Premium</span>
+                        <div class="stat-icon purple"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                    </div>
+                    <h2 id="totalPremium">₹0</h2>
+                    <div class="stat-footer">
+                        <span class="positive"><i class="fa-solid fa-chart-line"></i> Portfolio</span>
+                        <span>Annual premium</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CHARTS -->
+            <div class="dashboard-grid">
+
+                <div class="panel chart-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Policy Overview</h3>
+                            <p>Distribution of your insurance portfolio</p>
+                        </div>
+                        <span class="live-label"><span></span> LIVE DATA</span>
+                    </div>
+
+                    <div class="chart-area">
+                        <div class="donut-chart" id="donutChart">
+                            <div class="donut-center">
+                                <strong id="chartTotal">0</strong>
+                                <span>Total Policies</span>
+                            </div>
+                        </div>
+
+                        <div class="chart-legend" id="chartLegend">
+                            <div><span class="legend-dot green-dot"></span> Active <strong id="legendActive">0</strong></div>
+                            <div><span class="legend-dot yellow-dot"></span> Pending <strong id="legendPending">0</strong></div>
+                            <div><span class="legend-dot red-dot"></span> Expired <strong id="legendExpired">0</strong></div>
+                            <div><span class="legend-dot gray-dot"></span> Cancelled <strong id="legendCancelled">0</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Portfolio Insights</h3>
+                            <p>Policy type distribution</p>
+                        </div>
+                        <i class="fa-solid fa-ellipsis icon-muted"></i>
+                    </div>
+                    <div class="insights-list" id="insightsList"></div>
+                </div>
+
+            </div>
+
+            <!-- TABLE -->
+            <div class="panel table-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Recent Policies</h3>
+                        <p>Latest activity across your policy records</p>
+                    </div>
+                    <button class="text-btn" data-go="policies">View all <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>POLICY ID</th>
+                                <th>POLICYHOLDER</th>
+                                <th>POLICY TYPE</th>
+                                <th>PREMIUM</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentPolicies"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- POLICIES -->
+        <section class="page" id="policies">
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow"><span></span> POLICY MANAGEMENT</div>
+                    <h1>All Policies</h1>
+                    <p>Manage and monitor your insurance portfolio.</p>
+                </div>
+                <button class="btn btn-primary" data-go="create">
+                    <i class="fa-solid fa-plus"></i> Create Policy
+                </button>
+            </div>
+
+            <div class="panel">
+                <div class="toolbar">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search" id="policySearch" placeholder="Search policy, customer or ID...">
+                    </div>
+                    <select id="statusFilter">
+                        <option value="">All Statuses</option>
+                        <option>Active</option>
+                        <option>Pending</option>
+                        <option>Expired</option>
+                        <option>Cancelled</option>
+                        <option>Draft</option>
+                    </select>
+                    <select id="typeFilter">
+                        <option value="">All Types</option>
+                        <option>Life Insurance</option>
+                        <option>Health Insurance</option>
+                        <option>Auto Insurance</option>
+                        <option>Home Insurance</option>
+                        <option>Travel Insurance</option>
+                        <option>Business Insurance</option>
+                    </select>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>POLICY ID</th>
+                                <th>POLICYHOLDER</th>
+                                <th>TYPE</th>
+                                <th>COVERAGE</th>
+                                <th>PREMIUM</th>
+                                <th>STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allPolicies"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- CREATE POLICY -->
+        <section class="page" id="create">
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow"><span></span> POLICY REGISTRATION</div>
+                    <h1>Create New Policy</h1>
+                    <p>Register a new insurance policy in your portfolio.</p>
+                </div>
+            </div>
+
+            <div class="panel form-panel">
+                <div class="form-progress">
+                    <div class="progress-step active" data-step="1">
+                        <span>01</span> Policyholder
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="2">
+                        <span>02</span> Coverage
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="3">
+                        <span>03</span> Confirmation
+                    </div>
+                </div>
+
+                <form id="policyForm">
+                    <div class="form-step active" data-form-step="1">
+                        <h3>Policyholder Information</h3>
+                        <p>Enter the customer's basic information.</p>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Full Name *</label>
+                                <input type="text" id="holderName" placeholder="Enter full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address *</label>
+                                <input type="email" id="holderEmail" placeholder="customer@email.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" id="holderPhone" placeholder="+91 98765 43210">
+                            </div>
+                            <div class="form-group">
+                                <label>Policy Type *</label>
+                                <select id="policyType" required>
+                                    <option value="">Select policy type</option>
+                                    <option>Life Insurance</option>
+                                    <option>Health Insurance</option>
+                                    <option>Auto Insurance</option>
+                                    <option>Home Insurance</option>
+                                    <option>Travel Insurance</option>
+                                    <option>Business Insurance</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-step" data-form-step="2">
+                        <h3>Coverage & Premium Details</h3>
+                        <p>Configure the insurance coverage and payment details.</p>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Coverage Amount (₹) *</label>
+                                <input type="number" id="coverageAmount" min="1" placeholder="500000" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Annual Premium (₹) *</label>
+                                <input type="number" id="premiumAmount" min="1" placeholder="5000" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Start Date *</label>
+                                <input type="date" id="startDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>End Date *</label>
+                                <input type="date" id="endDate" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-step" data-form-step="3">
+                        <h3>Review & Confirm</h3>
+                        <p>Review the information before creating the policy.</p>
+                        <div class="review-card" id="reviewCard"></div>
+                        <div class="confirmation-note">
+                            <i class="fa-solid fa-shield-check"></i>
+                            Your policy record will be saved locally in this browser.
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" id="prevStep" hidden>Back</button>
+                        <button type="button" class="btn btn-primary" id="nextStep">Continue <i class="fa-solid fa-arrow-right"></i></button>
+                        <button type="submit" class="btn btn-primary" id="submitPolicy" hidden><i class="fa-solid fa-check"></i> Create Policy</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- RENEWALS -->
+        <section class="page" id="renewals">
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow"><span></span> POLICY LIFECYCLE</div>
+                    <h1>Renewal Management</h1>
+                    <p>Track policy expiry and manage upcoming renewals.</p>
+                </div>
+            </div>
+            <div class="panel table-panel">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr><th>POLICY ID</th><th>POLICYHOLDER</th><th>TYPE</th><th>EXPIRY DATE</th><th>STATUS</th><th>ACTION</th></tr>
+                        </thead>
+                        <tbody id="renewalTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENDORSEMENTS -->
+        <section class="page" id="endorsements">
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow"><span></span> POLICY MODIFICATIONS</div>
+                    <h1>Endorsements</h1>
+                    <p>Modify coverage and update existing policies.</p>
+                </div>
+            </div>
+            <div class="panel form-panel">
+                <h3>Create Endorsement</h3>
+                <form id="endorsementForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Select Policy</label>
+                            <select id="endorsementPolicy" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Modification Type</label>
+                            <select id="endorsementType">
+                                <option>Coverage Increase</option>
+                                <option>Coverage Decrease</option>
+                                <option>Add-on</option>
+                                <option>Customer Information Update</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Description</label>
+                            <textarea id="endorsementDescription" rows="4" placeholder="Describe the requested modification..." required></textarea>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Submit Endorsement</button>
+                </form>
+                <div class="record-list" id="endorsementList"></div>
+            </div>
+        </section>
+
+        <!-- PREMIUMS -->
+        <section class="page" id="premiums">
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow"><span></span> FINANCIAL OPERATIONS</div>
+                    <h1>Premium Management</h1>
+                    <p>Track premiums and simulate payment processing.</p>
+                </div>
+            </div>
+            <div class="panel table-panel">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr><th>POLICY ID</th><th>POLICYHOLDER</th><th>PREMIUM</th><th>PAYMENT STATUS</th><th>ACTION</th></tr>
+                        </thead>
+                        <tbody id="premiumTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- REPORTS -->
+        <section class="page" id="reports">
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow"><span></span> BUSINESS INTELLIGENCE</div>
+                    <h1>Reports & Analytics</h1>
+                    <p>Explore your policy portfolio and export records.</p>
+                </div>
+                <button class="btn btn-primary" id="reportExport">
+                    <i class="fa-solid fa-file-csv"></i> Export CSV
+                </button>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-top"><span>Total Policies</span><i class="fa-solid fa-file-shield"></i></div><h2 id="reportTotal">0</h2></div>
+                <div class="stat-card"><div class="stat-top"><span>Active</span><i class="fa-solid fa-shield"></i></div><h2 id="reportActive">0</h2></div>
+                <div class="stat-card"><div class="stat-top"><span>Total Coverage</span><i class="fa-solid fa-indian-rupee-sign"></i></div><h2 id="reportCoverage">₹0</h2></div>
+                <div class="stat-card"><div class="stat-top"><span>Premium Value</span><i class="fa-solid fa-wallet"></i></div><h2 id="reportPremium">₹0</h2></div>
+            </div>
+            <div class="panel">
+                <div class="panel-heading"><div><h3>Policy Type Analysis</h3><p>Portfolio composition</p></div></div>
+                <div id="reportBreakdown" class="insights-list"></div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <span>© 2026 PolicyPro. All rights reserved.</span>
+            <span>Designed for smarter insurance management <i class="fa-solid fa-heart"></i></span>
+        </footer>
+    </main>
+</div>
+
+<!-- POLICY DETAILS MODAL -->
+<div class="modal-overlay" id="detailModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div><span class="eyebrow">POLICY INFORMATION</span><h2>Policy Details</h2></div>
+            <button class="icon-btn" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="modalContent"></div>
+    </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
